@@ -33,7 +33,8 @@ export function scoreVolumeQuality(p: PoolPoint): QualityResult {
     add("hollow_pool", `Pool liquidity is only $${p.res.toFixed(0)} while 24h volume is $${Math.round(p.v24).toLocaleString("en-US")}.`, 20);
 
   const score = Math.max(0, 100 - flags.reduce((s, f) => s + f.penalty, 0));
-  const tier = score >= 70 ? "organic" : score >= 40 ? "mixed" : "suspect";
+  // An implausible reserve is a data artifact: whatever else the pool shows, its numbers cannot be used as flow.
+  const tier = flags.some((f) => f.code === "implausible_reserve") ? "suspect" : score >= 70 ? "organic" : score >= 40 ? "mixed" : "suspect";
   return { pool: p.a, name: p.n, dex: p.dex, score, tier, flags, avgTradeUsd, turnover24, txPerTrader };
 }
 

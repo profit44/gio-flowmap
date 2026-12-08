@@ -21,6 +21,11 @@ describe("volume quality", () => {
     expect(q.tier).toBe("suspect");
     expect(q.flags.map((f) => f.code)).toEqual(expect.arrayContaining(["extreme_turnover", "hollow_pool", "sellers_missing"]));
   });
+  it("always treats an implausible reserve as suspect so it never enters flow totals", () => {
+    const q = scoreVolumeQuality(pool({ res: 1.75e9, fdv: 5e9, ut24: 120, tx24: 1000 }));
+    expect(q.flags.map((f) => f.code)).toContain("implausible_reserve");
+    expect(q.tier).toBe("suspect");
+  });
   it("summary shares add up", () => {
     const pts = normalizePools(top as any);
     const s = summarizeQuality(pts, pts.map(scoreVolumeQuality));
