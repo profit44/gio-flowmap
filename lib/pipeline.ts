@@ -127,7 +127,7 @@ export function computeView(prevState: StoreState, snap: Snapshot, onchain: Reco
 
   const snapshots = state.snapshots.length;
   const hoursSpan = firstT ? (Date.parse(t) - Date.parse(state.snapshots[0])) / 3600e3 : 0;
-  const reportId = "fm-" + t.slice(0, 13).replace(/[-:T]/g, "");
+  const reportId = "fm-" + t.slice(0, 16).replace(/[-:T]/g, "");
   const pools: PoolRow[] = snap.pools.map((p) => ({ a: p.a, n: p.n, dex: p.dex, family: familyOf(p.dex), res: p.res, v1: p.v1, v24: p.v24, tx24: p.tx24, ut24: p.ut24, pc24: p.pc24, tier: qByPool.get(p.a)!.tier, score: qByPool.get(p.a)!.score, points: state.pools[p.a]?.h.length ?? 1 })).sort((a, b) => b.v24 - a.v24);
   const sources = snap.sources.map((s) => ({ endpoint: s.endpoint, fetchedAt: s.fetchedAt, status: s.status }));
   const view: LatestView = {
@@ -159,7 +159,7 @@ export function buildReport(v: LatestView): Report {
   const all24 = v.survival.find((r) => r.dex === "ALL" && r.horizon === "h1");
   if (all24 && all24.n >= 10) claims.push({ id: "survival", kind: "survival", text: `Of ${all24.n} sampled launchpad pools checked about 1h after creation, ${((all24.survivalRate ?? 0) * 100).toFixed(0)}% were still active or had migrated to an AMM (95% CI ${(all24.ci![0] * 100).toFixed(0)}–${(all24.ci![1] * 100).toFixed(0)}%).`, evidence: { ...all24 } });
   return {
-    id: v.reportId, t: v.t, title: `Solana Liquidity Flow Report ${v.t.slice(0, 13).replace("T", " ")}:00 UTC`, methodVersion: v.methodVersion,
+    id: v.reportId, t: v.t, title: `Solana Liquidity Flow Report ${v.t.slice(0, 16).replace("T", " ")} UTC`, methodVersion: v.methodVersion,
     coverage: { snapshots: v.coverage.snapshots, firstT: v.coverage.firstT, lastT: v.coverage.lastT, hoursSpan: v.coverage.hoursSpan },
     claims, sources: v.sources, disclaimer: "Research output, not financial advice. Heuristic flags describe measurements, not intent. Data: CoinGecko API (onchain/GeckoTerminal endpoints) and Solana mainnet RPC.",
   };
