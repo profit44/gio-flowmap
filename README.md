@@ -23,6 +23,14 @@ GIO Flowmap is a Solana liquidity migration intelligence site for the CoinGecko 
 | `/embed/divergence` | Embeddable widget for newsletters and community sites |
 | `/method` | Every rule, threshold and endpoint |
 
+## Screenshots
+
+| Overview | Report verified on devnet | Volume Quality | Migration |
+|---|---|---|---|
+| ![](docs/screenshots/01-overview.png) | ![](docs/screenshots/08-report.png) | ![](docs/screenshots/03-quality.png) | ![](docs/screenshots/04-migration.png) |
+
+More in [docs/screenshots](docs/screenshots). Demo video (2:23, captioned screen capture of the live app): see the Superteam submission.
+
 ## Architecture
 
 ```
