@@ -12,7 +12,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ address: strin
     ]);
     return NextResponse.json({ fetchedAt: new Date().toISOString(), source: "CoinGecko API /onchain/networks/solana/pools/{address} and /ohlcv/hour", pool: normalizePools(pool)[0] ?? null, ohlcv: (ohlcv as any)?.data?.attributes?.ohlcv_list ?? [] }, { headers: { "cache-control": "s-maxage=120" } });
   } catch (e) {
+    console.error("pool route upstream error", e instanceof CoinGeckoError ? e.status : (e as Error)?.message);
     const status = e instanceof CoinGeckoError ? (e.status === 404 ? 404 : 502) : 502;
-    return NextResponse.json({ error: status === 404 ? "pool not found on CoinGecko" : "upstream data temporarily unavailable" }, { status });
+    return NextResponse.json({ error: status === 404 ? "pool not found on CoinGecko" : "upstream data temporarily unavailable", upstreamStatus: e instanceof CoinGeckoError ? e.status : null }, { status });
   }
 }
