@@ -51,7 +51,7 @@ export default async function PoolPage({ params }: { params: Promise<{ address: 
       <h2>On-chain cross-check</h2>
       <div className="card">
         <p className="small muted">Reads the pool account and its quote vault directly from Solana mainnet (read-only) and compares with CoinGecko&apos;s composition. Quote balance on-chain per CoinGecko: {live?.qb?.toLocaleString("en-US") ?? "n/a"} {live?.qs}.</p>
-        {live ? <OnchainButton pool={address} quote={live.quote} cgQuote={live.qb} /> : <p className="small muted">Live pool data unavailable.</p>}
+        {live ? <OnchainButton pool={address} quote={live.quote} cgQuote={live.qb} /> : hist ? <><p className="tiny muted">Live CoinGecko read unavailable right now; comparing with the last stored snapshot ({fmtUtc(hist.lastSeen)}) instead.</p><OnchainButton pool={address} quote={hist.meta.quote} cgQuote={hist.h[hist.h.length - 1]?.[7] ?? null} /></> : <p className="small muted">Live pool data unavailable.</p>}
       </div>
     </>
   );
