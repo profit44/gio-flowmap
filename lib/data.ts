@@ -6,9 +6,10 @@ export const DATA_BASE = process.env.DATA_BASE_URL ?? "https://raw.githubusercon
 export const REPO_URL = "https://github.com/profit44/gio-flowmap";
 export const DATA_BRANCH_URL = "https://github.com/profit44/gio-flowmap/tree/data";
 
-export async function getData<T>(path: string, revalidate = 300): Promise<T | null> {
+/** Always fetch fresh: raw.githubusercontent.com sends max-age=300 and Next's data cache kept stale snapshots for hours. */
+export async function getData<T>(path: string, _revalidate = 0): Promise<T | null> {
   try {
-    const r = await fetch(`${DATA_BASE}/${path}`, { next: { revalidate } });
+    const r = await fetch(`${DATA_BASE}/${path}`, { cache: "no-store" });
     if (!r.ok) return null;
     return (await r.json()) as T;
   } catch {
