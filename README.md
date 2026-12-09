@@ -31,6 +31,31 @@ GIO Flowmap is a Solana liquidity migration intelligence site for the CoinGecko 
 
 More in [docs/screenshots](docs/screenshots). Demo video (2:23, captioned screen capture of the live app): see the Superteam submission.
 
+## How to test in 60 seconds
+1. Open https://gio-flowmap.vercel.app. The banner under the headline says how many snapshots exist and over how long.
+2. Click **Divergence Alerts** to see the Liquidity Divergence Alerts with both timestamps and the cause read from token balances (or an honest "no pool meets the rule").
+3. Click **Volume Quality** to see which high-volume pools are hollow, look-alike or implausible, and the measurement behind each flag.
+4. Click **Reports**, open the newest report, and press **Verify against Solana devnet** to check its SHA-256 against the on-chain memo.
+5. Open a pool (for example from an alert), and press **Verify exit liquidity on-chain** to read the pool's quote vault from Solana mainnet.
+6. Check `/api/health` (CoinGecko reachability and snapshot age) and the public [data branch](https://github.com/profit44/gio-flowmap/tree/data) for the raw snapshot log.
+
+## History coverage (read this first)
+Flowmap's stored history starts with the first collector run on 8 Dec 2026. At the time of this README update (9 Dec 2026) there were 6 stored snapshots, and the newest was from 04:05 UTC on 9 Dec. So the baseline history is only about one to two days old, and some comparisons (for example the ~24h migration baseline) may fall back to the earliest snapshot and are labelled that way. Nothing is backfilled.
+
+## CoinGecko endpoints used
+All through the CoinGecko Pro API (`pro-api.coingecko.com/api/v3`), server-side and cached:
+- `/onchain/networks/solana/pools` (top pools), `/onchain/pools/megafilter` (liquid pools and newest launchpad pools), `/onchain/networks/solana/trending_pools`
+- `/onchain/networks/solana/pools/multi/{addresses}?include_composition=true` (hourly read of tracked pools incl. token balances)
+- `/onchain/networks/solana/tokens/multi/{addresses}?include=top_pools` (launch migration check)
+- `/onchain/networks/solana/pools/{address}` and `/onchain/networks/solana/pools/{address}/ohlcv/hour` (pool page, via server proxy)
+- `/onchain/categories`, `/coins/categories`, `/global`, `/coins/solana/market_chart` (sectors, narratives, regime)
+- `/ping` and `/key` (health and plan check)
+
+Details and HTTP checks: [docs/ENDPOINTS.md](docs/ENDPOINTS.md) and [docs/COINGECKO.md](docs/COINGECKO.md).
+
+## Solana integration
+Read-only mainnet checks of pool ownership and quote-vault balances, and devnet Memo anchoring of report hashes that anyone can verify in the app. See [docs/SOLANA.md](docs/SOLANA.md).
+
 ## Architecture
 
 ```
@@ -61,7 +86,7 @@ Engines (`lib/engine`): `divergence.ts`, `quality.ts`, `migration.ts`, `sectors.
 git clone https://github.com/profit44/gio-flowmap && cd gio-flowmap
 npm ci
 cp .env.example .env.local   # set COINGECKO_API_KEY (Pro or Demo; set COINGECKO_API_PLAN)
-npm test                     # 37 unit tests, no network
+npm test                     # 38 unit tests, no network
 npm run dev                  # reads the public data branch by default
 # Optional: collect your own snapshot into ./store
 COINGECKO_API_KEY=... npx tsx scripts/collect.ts --store ./store
