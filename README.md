@@ -40,7 +40,7 @@ More in [docs/screenshots](docs/screenshots). Demo video (2:23, captioned screen
 6. Check `/api/health` (CoinGecko reachability and snapshot age) and the public [data branch](https://github.com/profit44/gio-flowmap/tree/data) for the raw snapshot log.
 
 ## History coverage (read this first)
-Flowmap's stored history starts with the first collector run on 8 Dec 2026. At the time of this README update (9 Dec 2026) there were 6 stored snapshots, and the newest was from 04:05 UTC on 9 Dec. So the baseline history is only about one to two days old, and some comparisons (for example the ~24h migration baseline) may fall back to the earliest snapshot and are labelled that way. Nothing is backfilled.
+Flowmap's stored history starts with the first collector run on 8 Dec 2026. At the time of this README update (9 Dec 2026, 22:40 WIB) there were 6 stored snapshots. They are spaced several hours apart because the hourly schedule has not been firing reliably, and the newest was from 04:05 UTC on 9 Dec (about 11 hours earlier). So the baseline history is only about one day old, and some comparisons (for example the ~24h migration baseline) may fall back to the earliest snapshot and are labelled that way. Nothing is backfilled.
 
 ## CoinGecko endpoints used
 All through the CoinGecko Pro API (`pro-api.coingecko.com/api/v3`), server-side and cached:
