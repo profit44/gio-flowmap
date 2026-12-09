@@ -1,8 +1,18 @@
 name: collect-snapshot
 on:
+  # Redundant off-peak slots: GitHub drops many scheduled runs for new/low-activity repos, so several slots per hour
+  # are registered and a min-interval guard skips any run that would duplicate a recent snapshot.
   schedule:
-    - cron: "7 * * * *"
-  workflow_dispatch: {}
+    - cron: "3 * * * *"
+    - cron: "17 * * * *"
+    - cron: "31 * * * *"
+    - cron: "46 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Collect even if the last snapshot is recent"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -18,20 +28,36 @@ jobs:
         with:
           ref: data
           path: store
-      - uses: actions/setup-node@v4
+      - name: Min-interval guard (skip if last snapshot is under 50 min old)
+        id: guard
+        working-directory: store
+        run: |
+          last=$(ls -1 snapshots/*/*.json 2>/dev/null | sort | tail -1)
+          if [ -z "$last" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          ts=$(basename "$last" .json); day=$(basename "$(dirname "$last")")
+          lastEpoch=$(date -u -d "${day}T${ts:0:2}:${ts:2:2}:00Z" +%s || echo 0)
+          age=$(( ( $(date -u +%s) - lastEpoch ) / 60 ))
+          echo "last snapshot $day $ts, age $age min"
+          if [ "$age" -lt 50 ]; then echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.guard.outputs.run == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --no-audit --no-fund
-      - name: Collect one timestamped snapshot (CoinGecko API + Solana RPC reads)
+      - if: steps.guard.outputs.run == 'true'
+        run: npm ci --no-audit --no-fund
+      - if: steps.guard.outputs.run == 'true'
+        name: Collect one timestamped snapshot (CoinGecko API + Solana RPC reads)
         run: npx tsx scripts/collect.ts --store store
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
-      - name: Anchor report hash on Solana devnet (Memo)
+      - if: steps.guard.outputs.run == 'true'
+        name: Anchor report hash on Solana devnet (Memo)
         run: npx tsx scripts/anchor.ts --store store
         env:
           DEVNET_SECRET_KEY: ${{ secrets.DEVNET_SECRET_KEY }}
-      - name: Commit snapshot to data branch
+      - if: steps.guard.outputs.run == 'true'
+        name: Commit snapshot to data branch
         working-directory: store
         run: |
           git config user.name "gio-flowmap-collector"
