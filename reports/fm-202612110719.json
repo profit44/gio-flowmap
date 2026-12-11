@@ -1,0 +1,410 @@
+{
+  "id": "fm-202612110719",
+  "t": "2026-12-11T07:19:49Z",
+  "title": "Solana Liquidity Flow Report 2026-12-11 07:19 UTC",
+  "methodVersion": "flowmap-method-1.0",
+  "coverage": {
+    "snapshots": 37,
+    "firstT": "2026-12-08T05:41:12Z",
+    "lastT": "2026-12-11T07:19:49Z",
+    "hoursSpan": 73.6
+  },
+  "claims": [
+    {
+      "id": "coverage",
+      "kind": "coverage",
+      "text": "This report uses 37 stored snapshot(s) collected by GIO Flowmap from 2026-12-08T05:41:12Z to 2026-12-11T07:19:49Z (73.6h). 354 of 360 tracked pools had a 40–180 min baseline for divergence checks.",
+      "evidence": {
+        "snapshots": 37,
+        "firstT": "2026-12-08T05:41:12Z",
+        "lastT": "2026-12-11T07:19:49Z",
+        "hoursSpan": 73.6,
+        "trackedPools": 360,
+        "poolsWithBaseline": 354,
+        "cohorts": 1882
+      }
+    },
+    {
+      "id": "div-FV7dYygZZS9vKmZxSeCqUrNNkUXBBCurWaQM2rTqgSNc",
+      "kind": "divergence",
+      "text": "SHRINCS / WBTC (PumpSwap): 1h volume 3.8x ($5.0K → $18.7K) while liquidity moved -16.8% ($22.7K → $18.9K) between 2026-12-11T06:19:48Z and 2026-12-11T07:19:49Z. The quote side (exit liquidity) fell -19.3% while total depth stayed similar: sellers are pulling the quote asset out of the pool.",
+      "evidence": {
+        "pool": "FV7dYygZZS9vKmZxSeCqUrNNkUXBBCurWaQM2rTqgSNc",
+        "baseline": {
+          "t": "2026-12-11T06:19:48Z",
+          "res": 22673.1985,
+          "v1": 4962.438845409,
+          "v24": 1075449.7580047,
+          "tx1": 142,
+          "px": 0.00006388194166604181,
+          "bb": 192013143.026625,
+          "qb": 0.22377282
+        },
+        "current": {
+          "t": "2026-12-11T07:19:49Z",
+          "res": 18857.0472,
+          "v1": 18738.4522538314,
+          "v24": 935264.287137651,
+          "tx1": 347,
+          "px": 0.00004368518396771467,
+          "bb": 231124523.986586,
+          "qb": 0.18066652
+        },
+        "measures": {
+          "minutesApart": 60,
+          "reserveChangePct": -16.831111411122688,
+          "volume1hRatio": 3.7760570633867414,
+          "tx1hRatio": 2.443661971830986,
+          "priceChangePct": -31.615754267317886,
+          "kChangePct": -1.4191158906502739,
+          "quoteBalanceChangePct": -19.26342082117033,
+          "turnover1h": 0.9937108421636343,
+          "longReserveChangePct": -13.228193703066262,
+          "longVolume1hRatio": 1.4290652282752325
+        },
+        "onchain": {
+          "pool": "FV7dYygZZS9vKmZxSeCqUrNNkUXBBCurWaQM2rTqgSNc",
+          "slot": 480116058,
+          "checkedAt": "2026-12-11T07:20:01.236Z",
+          "exists": true,
+          "ownerProgram": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+          "programName": "PumpSwap AMM",
+          "quoteMint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+          "onchainQuote": 0.18031823,
+          "method": "token accounts owned by pool",
+          "coingeckoQuote": 0.18066652,
+          "diffPct": -0.19278059930528418,
+          "note": "Matches CoinGecko composition within 5%."
+        },
+        "severity": "medium"
+      }
+    },
+    {
+      "id": "quality",
+      "kind": "quality",
+      "text": "76.6% of the $2.7B 24h volume across 360 tracked Solana pools scores \"suspect\" on volume quality; only 17.7% scores \"organic\". Largest flagged pool: SLUSD / 92C ($1.3B 24h volume, $553.8B liquidity): Average trade is $16,148,361 across only 2 unique wallets in 24h. Reported liquidity of 553751M is implausible for this pool (above $1B or more than 2x the token's FDV); likely a pricing artifact, so it is excluded from flow totals.",
+      "evidence": {
+        "summary": {
+          "pools": 360,
+          "totalV24": 2659632393.0918913,
+          "suspectV24": 2036324145.1349297,
+          "mixedV24": 151607873.60597268,
+          "organicV24": 471700374.35098994,
+          "suspectShare": 0.765641203056506,
+          "organicShare": 0.17735547798868026
+        },
+        "top": {
+          "pool": "3sN82C47zx48oT5DPmAqmo8Vjg1KUibWazDasKdUaeRK",
+          "name": "SLUSD / 92C",
+          "dex": "meteora",
+          "score": 15,
+          "tier": "suspect",
+          "flags": [
+            {
+              "code": "large_trades_few_wallets",
+              "text": "Average trade is $16,148,361 across only 2 unique wallets in 24h.",
+              "penalty": 25
+            },
+            {
+              "code": "implausible_reserve",
+              "text": "Reported liquidity of 553751M is implausible for this pool (above $1B or more than 2x the token's FDV); likely a pricing artifact, so it is excluded from flow totals.",
+              "penalty": 60
+            }
+          ],
+          "avgTradeUsd": 16148360.936823875,
+          "turnover24": 0.0023329403592061864,
+          "txPerTrader": 40,
+          "v24": 1291868874.94591,
+          "res": 553751350671.2556,
+          "onchain": {
+            "pool": "3sN82C47zx48oT5DPmAqmo8Vjg1KUibWazDasKdUaeRK",
+            "slot": 480116058,
+            "checkedAt": "2026-12-11T07:20:01.528Z",
+            "exists": true,
+            "ownerProgram": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+            "programName": "Meteora DLMM",
+            "quoteMint": "92k8rwgvovnWXAC5eE7ASMekSuphLiA9iS16UsAHCdWo",
+            "onchainQuote": 252967773881.09,
+            "method": "token accounts owned by pool",
+            "coingeckoQuote": 252967773881.09,
+            "diffPct": 0,
+            "note": "Matches CoinGecko composition within 5%."
+          }
+        }
+      }
+    },
+    {
+      "id": "migration",
+      "kind": "migration",
+      "text": "Across 153 pools present in both snapshots (vs about 24h earlier), PumpSwap moved -50.1 pp in share of 1h volume and -0.2 pp in share of liquidity.",
+      "evidence": {
+        "baselineT": "2026-12-10T07:19:50Z",
+        "row": {
+          "key": "PumpSwap",
+          "resShareNow": 0.5801325801780068,
+          "resSharePrev": 0.7588897851841343,
+          "resShiftPp": -0.17875720500612746,
+          "v1ShareNow": 5.332560927149439,
+          "v1SharePrev": 55.39757544836629,
+          "v1ShiftPp": -50.06501452121685,
+          "resNow": 23847620.59415682,
+          "resPrev": 31682492.144356836
+        }
+      }
+    },
+    {
+      "id": "sector",
+      "kind": "sector",
+      "text": "Largest 24h sector move among tracked Solana ecosystems: Moonshot Ecosystem -19.8% market cap ($1.1M; 24h volume $3.5K).",
+      "evidence": {
+        "id": "moonshot-ecosystem",
+        "name": "Moonshot Ecosystem",
+        "mcap": 1063148.234896753,
+        "mcap24": -19.822919634055026,
+        "vol24": 3544.0191107485375,
+        "volToMcap": 0.0033335136102565347,
+        "shareOfLaunchpadMcap": 0.13738584188018202,
+        "shareShiftPp": -0.030396102655452145,
+        "baselineT": "2026-12-10T07:19:50Z"
+      }
+    },
+    {
+      "id": "regime",
+      "kind": "regime",
+      "text": "Market regime: Risk-off contraction (confidence high). Inputs: SOL 7d: -16.2%; SOL is below its 20-day average; Solana meme sector market cap 24h: -4.6%; Tracked-pool liquidity vs previous snapshot: 0.2%; Tracked-pool 1h volume vs previous snapshot: 3.2%; 77% of tracked 24h volume scores as suspect quality.",
+      "evidence": {
+        "votes": {
+          "trend": -3,
+          "flow": 0,
+          "churn": 1
+        },
+        "inputs": {
+          "sol7dPct": -16.249341496840216,
+          "sol30dPct": -30.787489480114612,
+          "solAbove20dAvg": false,
+          "globalMcap24Pct": -4.470322622508639,
+          "memeMcap24Pct": -4.620326900743318,
+          "universeRes": 4982264600.354258,
+          "universeResPrev": 4970744679.494054,
+          "universeV1": 29615340.703200705,
+          "universeV1Prev": 28693910.235886436,
+          "divergenceCount": 1,
+          "suspectVolumeShare": 0.765641203056506
+        }
+      }
+    },
+    {
+      "id": "survival",
+      "kind": "survival",
+      "text": "Of 1679 sampled launchpad pools checked about 1h after creation, 3% were still active or had migrated to an AMM (95% CI 2–4%).",
+      "evidence": {
+        "dex": "ALL",
+        "horizon": "h1",
+        "n": 1679,
+        "active": 27,
+        "migrated": 26,
+        "thin": 1135,
+        "dead": 491,
+        "missing": 0,
+        "survivalRate": 0.03156640857653365,
+        "ci": [
+          0.024213828192836975,
+          0.041057674484539196
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "endpoint": "/onchain/networks/solana/pools?page=1&sort=h24_volume_usd_desc",
+      "fetchedAt": "2026-12-11T07:19:50.228Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools?page=2&sort=h24_volume_usd_desc",
+      "fetchedAt": "2026-12-11T07:19:50.452Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools?page=3&sort=h24_volume_usd_desc",
+      "fetchedAt": "2026-12-11T07:19:50.649Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools?page=4&sort=h24_volume_usd_desc",
+      "fetchedAt": "2026-12-11T07:19:50.850Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools?page=5&sort=h24_volume_usd_desc",
+      "fetchedAt": "2026-12-11T07:19:51.018Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/pools/megafilter?networks=solana&sort=h24_volume_usd_desc&reserve_in_usd_min=50000&page=1",
+      "fetchedAt": "2026-12-11T07:19:51.235Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/pools/megafilter?networks=solana&sort=h24_volume_usd_desc&reserve_in_usd_min=50000&page=2",
+      "fetchedAt": "2026-12-11T07:19:51.446Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/pools/megafilter?networks=solana&sort=h24_volume_usd_desc&reserve_in_usd_min=50000&page=3",
+      "fetchedAt": "2026-12-11T07:19:51.651Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/trending_pools?duration=1h&page=1",
+      "fetchedAt": "2026-12-11T07:19:51.833Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE,14EZLkaPRJLTTfZMg6mQhwtgsfcRcJmEeJdDKkYqmV3d,8sKQHfjNhvmAw94PhfvfMcytmqW6jmxvwieYyzXCCPu,B6ozBEKgGxi5J1yk6NhZZ9XaCMJ7npt2k45hGnvcjuh6,5Fm6qKaQaWUVDRfFYcMMXiwXgUFwMhY6r6A67KqcBZ62,BWMoGuPgHTjqojkyHrJoiY2yH7sVGm2H6JisUHvxGxuf,EsBdrzYFd1XGk2kgvYog93rGw9t38Y5umPmZR29eV73N,Fsz9NDKPg9uKsqGkkXQW7VmjHbHhAJ7ZeXcjBAm6mJ2M,AWTq552WpXCJL6N8JyRozKZ2P9o3uNef4XeJooUPf684,FJs4LN9SpSUW5gdePMbBitncsLfh7ZvE7r4XaVUQ7LXt,FSEAWuEJmwod6wdRknzBPdDMj9T5JQU2mvGFMb5E34YB,HgCT5ACybivnsd3efYFjZmz3jUEpxRkydyNRxu9tUaYE,6QXCXZphjgaqpMG317FPX59ABf9omo98PcoztEXbAsZq,4mqysmis4ep9pKziuoo7dDXQ5asZL34o27gszW8aA7Qs,2jPUzNunNYoRfmzSvhZ7TtyofqCy2GP9TrggDWrL7Jm7,H9QkVtsUEBbLpcmbDryasA3XmWzdKNXULMYvBbM9jTyW,86UCowuYhgjw6K1PXndwBzEAdX8ihCzBGBhbdrSQat8A,6CefPNyePtp7cDh59rsT4uMLXrc7neDEZBfESYyCKBe2,CxjkMSQ5xKoKbwpnHpQKSdDThdGejrriofFv6rkWmbhM,EdXDmjt1fzZmhZFHBtmLNiXrtuB7pWmMiHMTTznFVGkX,Gwg9awfhXNCtYVU8zJ1ttsXs8eBWYnJW31qs3YAmdjim,3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv,4EW8gReNdZYskEgkWiiL6TapwmXWu8wU1EPMuKo1v5wF,GcJetCFjf7Fnb2zpbmaxhTtttjTksg13FApY4xQ3i26U,13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5,4v8ufj8Hj7UvFgtofQJAtzUud5xomwZfEqfCTHZ4wM72,5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6,6ZkLQZHaWxQLwApQPxPtx9xaJxb8EkVRXaoDb4Ski7cV,43L7ByQbmj4wRtnat6NJoF1ne8aGWLZbFHjDuaEe86yF,HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:52.124Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/FfeqqoRUWq4C2yWgN86m3HRZGES63NCwe4wNjS1h6BzV,MPRP2DgRo22sd5QA9xWCsLh75rjjCJZbTP4MkGSHGqD,H1is29fABbdERX3SyRG19jMpZq1fGWe433xYL1pFnJuN,7hVrYRzWpJvNk1UZfVwgzyp9JJQVdkUB8N4b445PNssH,6mQyr7JBcGp16d3TTLg5QQfcPcdRozqEGU7xSkG7p51x,4VKeN3vWaZHgNQBeDc3ecTxxS6LXNNkhBzsf64bzK5sH,H6egm8xUMYcSG6Fn5dteFTHVR1hNiuP4Gg9gqjztdr73,23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT,6A2sQZCqwv4Swvt1AKMzhhD12vmvuhexaT97eyAVGd1g,6q8Ji4AgMiFw5wXGhK6uEKPTbj8ayQKhykjnEScTciyq,GPnp4Cmw3S5WrAKhgnFwo19y6Hv6SfK2Ziz17wPvEgTV,26wFfQUeXjcR19SX1xChfBAZ4dNa42zE6fFWostQ3EPC,EXMcKF76kmBUH8xZ5fi1jv3ezh3eVQCeL4rQbpjCRxvF,B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA,DR1QLYBrVazr2fGbCXCxmtEXrLA5Aab8pp6YrQCyzeTv,6zsq5JHh1eHau8WX49Yt814nPnbP7mSaJAd6edQWESq4,3KoQowbujJv437BD3UTyuvK8j25VyJv4pfevXGp8gT3V,4YGkP57gyfgzaMLq6wZNsgKY1T7AqMCfJ2brDz8q1Qbn,6Nip3qgcNotEdHZVeEHFsvu1CrXc1ikGZvWrW3fjxjHh,58XkvW5bJyncNMyQzPKRfWLs4LwFSimNJepnHdbGV8NV,AvovkNG5VVVq6VGwPtoeCeB1ZjnMwS6aVStrxxijz9c,9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B,5iwB2z5W5uuGT8KU5u9uHVorH2nSLCtjn3HCsGBxTJHf,CMoaxybVwKRBUbePHwmMU6xuAgDBUC8X1o4h2o8n4BsT,DDj7r3ewptoakXLEh9fLeiH2P1gGXXhZfmyfZUC1UWPJ,HKFjKdtMUNGTmToegXGJiBJBWr4V1jGXwwLSHtbrTtzs,7MgDk7fp5JbJseCDnaZjnkQFkveD4qDkKSh5HqNUau5m,8UuCLg7G87FMBzSFHC7voeD5dVn2DkK9Fn6yZ5MA7Kc8,FnfBF6E5kC8oVXuUyqw9z1MMtVo3u8r59cR4AXbHBtXe,3GotFwPJz53pW2tgkGYY4XyKvPzYqceb4f9mXttuEqV1?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:52.360Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/4AA5fGJhrAJ86cQQW32U6i2BSU4qqW9hnRywXi88MmBC,2TAgfogn8JRwwTnsGKUa6WUT5Xdv1iMEzfEDMor68X9C,HfKD7QEWWdnzqQhXPbdHQLjzqF4BjvthJkfny5ZWTg3A,6US1ZDYKr5QSTgFQdLB7zE5duYaF3vWGAkXKaVRbnVEZ,9CYfzgdwdBtCQGU3v37nNGXoXqbNX63NgnJnbD5shvGu,78yxrk6JQB5n6cHXKcB5bf19ogXYryu6gvk6i2EFYu45,7uqrmUYf3naPMxwaeW4y4zBBWnhMCaifX4v42L7NsPe6,6BasCCM1ysNoxk1xYTh8cinXZKoCYsMnQzHqVf7rywLR,85kQuDpHXL2wz4sEuUAqP5XvHdvb58EiYjr6uzKfszfT,FJaCBSdYuHzHMAQVVhjsRgx9EejVtmbGUeHW9gYpfaV1,GSDAn2WLumdA9JcdSYRWvi29PWs3fvSWvfrdLnmYsyzF,7ubS3GccjhQY99AYNKXjNJqnXjaokEdfdV915xnCb96r,8QYKQ7Wcq6JFXH6CxLk3z77nUJoGN4dBXTxBVUV7Cwth,3quWykix7mKqZ9WvreG6nrG433qAqUWL46YquLnmQLYJ,EF4JXTyCKrAe9ZzoqfKBBcb6FqdUbaRnzZ4JmWiDbALD,GTHKH8s82ZR8GTSFZ1dUu6wfdxhy59wpMShxzG5zjiPm,ANURCMe3HxGurGa7FdbHDzVA2oVQbd4Gky2kSYKFmU9e,BMhc97cRXKRdGTg5gGGULW7w4TaJMtenSmHVfBhCazW,BfJDpjJjuK8RRpfubDndwvdLuA4w1ukaukdSdtLBC233,4kdxjt8pKEW4qV4ji4HANixwswDJw3Egn8L4x2BEWQqT,9KFeGhi7g7qyJNHPm1SzNaweeAz7LNmximbxTeFxPK45,P4mNvqUMVn2dgVbvyczctJpYV7uEr1JZdUEN3hKJwn5,BStdfhDSYEGNcoBmywYLufojbA9nZ1jXW1uHBkGjg6gH,4v6geaGFiFfQP9HbrxSLdwFKsda8V7jr99ADYq9NtJV1,551ndLL2p4DTNwnSNo7sQL15jYEnwAKgNwdNA2JJoTtF,4if1ufczpdpggcD7d31Be68peaWpTRwLC4i7jtKGSK2q,Hp3YiwxkndhJ6mX6VBmTDGGxJ14mCFLSF6crLWByN2P8,3AT3tgbBDgZzwyFT1n1bvhXuYCVtGsSKNQNy2PXkKAcd,8sjV1AqBFvFuADBCQHhotaRq5DFFYSjjg1jMyVWMqXvZ,4hNG2KyBuCD2k8vi8ddYZEev4HTWwd67BZJurJ2tCStq?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:52.618Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/7NSttBpkQhC2FA7FAA7hgZJfReJuzceZcND3kEJtsDFP,6fXSLm3MVmbMraLVrDHs4Gbkmy51VjUWAgNtcgRaTHhY,2G6wmkpjePd3FuiQwX5LzytAuLxuyvAW5NRsTar1EJcD,5GrJECw72Qw2LPU7K7oUhUt6zyA1WaNgrKgtHn2u4zzo,59JqfPJpcns3AyUBsYyFB79vuPGYsRtCd9GNN3y6AXtr,HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF,5dknCFYNLnvhF6zxMy4h7u5LK93yH72psyeyRWnhRRS5,3zbYuxG3wTaUKUp2wa2avL2QTeirPHx6p2n9yjkggXC5,CwbwoKXjXAtX9ymHjq9GgAGotiXBocPZCxhwoe1Butdp,8ePvAkenDeP1LrG9xjEEJPiWF2WFuLpzwgFw2dmCWj3T,3sN82C47zx48oT5DPmAqmo8Vjg1KUibWazDasKdUaeRK,J2pwcV3arub1Ui7RLHrRu2G2KLaX3oRrHwx9L63U9VyF,4pCZCVEiYyT4efNdXUdL2tJF8VGMgiMXrZWq6FiNXhRw,DPAU7wDyMXDgNAfzQYMfyNqmTjzcoRsSPA2LeGH71hgi,HTvjzsfX3yU6BUodCjZ5vZkUrAxMDTrBs3CJaq43ashR,6MpB5fCMbUZ8tbk8Whu5CmKxU9Q2jvo3CedHiqi9nW75,ArisQNcbjXPJD7RgPRvysatX3xcfHPTbcTkfD8kDoZ9i,FKf9idvALq9JUERae8KFwpckCukUB8epqqe1SpThsWYy,9RqDTfwCx2SgxsvKpspQHc38HUo3B6hRd3oR9JR966Ps,1EZ9JtLTgvYYSqkYsmT2ai5EWrd4Ua7Ea7ADy2nN3PH,HWwd82pM8UbLybbBMfCnBKJNikThREAF8nHTh9Jp9g8c,BwNJma5cJzn9jobrsc4d7UuWHekjai1B7oUdRzRnVqAM,FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza,J2gBtnqvzBkWEeNHKrph5WRckxD1waWhVEjRUrUhGhjc,E7g5wowF7tcqNgsdtBkrYxaR4vCKL1WpqUYtkskPRGya,3wijQvPKm6jHQrAkfPpok5o8WjCWPm1DGG17NmeW8q1w,Hz1EtXTGaFEtAWRgRNpDMFV6vnSZtQUY9UqmdM6vfKSS,DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ,9boM6nuEuyE7XU6rEFihLek4C3SdCDH7B7o2e5vR9B1z,49iMatQtoyabsYAQc8GafVq6aeBFVDxSRH44oiatyyw6?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:52.892Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/5UdAhwaLyNEmZQYSfwDrVzTwbVjWEKnCPQn1kiFbq75n,6a3m2EgFFKfsFuQtP4LJJXPcAe3TQYXNyHUjjZpUxYgd,6JNd6AUmRZzPsPHn7abQH2GpVh2pmthUkayx2x8kRMHU,AhT7QEGNj6mp6nfN8rM3s5S5YxNzuMAWp9JJRF8rEDGT,6oQ9wVex4mKZti2GsGCfD8FWTMMC9PLQkztRU5cd6MK8,HRR2hkAedXsavD48bu2udLGHmv8AsFQG4UDw6raDpJxr,HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo,7Hvt1uyg9c6N7oUMujfpmenswfM25zmZPLPe2XGFpAct,DEAtFrFhDz1J5D2KB9pzQCDHj5bT7tBCcWcBHwYzV4LU,B4VFURUHHzyt8YzBGBV9jiarBvjh1EbMAbRNBnNqaxUD,AhmnZve8AngAptHaQUxbxzKh47LnBGrUfY8WZS5MoT1G,ctAdHpqLb6XFdKMjhKHRnv28uP6pe3f66ABUDv7CKhG,2ag3PFrNdBY7VNKKXxpyDx9oohW5W9Wc2DKvzFnrhQgs,4XhCWxdmoRrUX4Kde4RQ2bmWWgNLur5DQJn9Jzt8pN3e,B4PHSkL6CeZbxVqm1aUPQuVpc5ERFcaZj7u9dhtphmVX,BMjsP7h1TerxAipU2sakiEw2T1NnriVhHYfSEK3CZ5Ds,Ak4kGMJ9qi8vSU6q19oa9dx4tpuMdsuEjTxKCZ79ixNo,3h9GhSUzozu2eRQ9MCLCeHWYshywm4mqbzPtz2h1zGMF,zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX,58iQRQbAKgPU2ADzRLS4QJxBS2RsdUTEd567dPpMcLHe,DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc,HAUVBmNthCFmG9SRXMvZ1GAXNpU955hkPdSAsC2cx4C8,9pogmihzYdRivQyoixqoY2of34hRzqC4KLZPcCXwn6Fh,FUfhfwRHXAQxY8byc6eh3YhinBXeqFa3CvRbTmFmUURn,59a9rzQT3ggxCac7AST3hpijTqy6MPaMvsXH8Wkyp4sc,56qoem23TVXKNZx4v6xXFWMi9JUu2spEzCi3zzwEed6t,FFMi4eoZukKnJbj3unsL6qTjoEWW7DGvhwWowUvvkbfr,Fg2Rf48SWwYaduJEPaohLzEgHUYxu3VEy4ZfY4BmGzZF,CcC7MScXDNPZGP1iAxyfM5Z38gLCf6MRKRffoWynE76L,CsHExcMEU1iUb8Dwsh3cLrWVdm5tKGJzhhKK31y68LCX?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:53.198Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/GVJfHJsvrsWZmVj2JVQ3KyY1n7azyi8Z2FdBPxucUe58,9rLm9WA4D5S2vVFrhPtpe4UscqKadqChd7Xv9dFqLpr5,AY9XJ57pvxqXcxq7f2gnmxW4sC29fBW7zYzjuLsP2obE,4QofCQvycdd9Lzpf3bDjC62QPszz3gPcH3FGkiuLgw5W,29Q9uChzZqWShQsefZPkrFM31w947aPvSg4FHi6LnLKk,BUoiAzApdQ6WXkEUVrewgZENzhcNUfhcBkkuT7ceCukB,3RMhATsizuQzBLXrsVQstiWcK7R2TUz2WC6CkpQTB5wA,95AhMui3pAChuRSLsk5oijRSnMTZ2RWFcLzpnXVXBfjw,AKdCVJTEiDGVhpnZ3KnZZHoHyxTutHtrNagBpwhtEWS,7w2RY4sVyRNoYsg4jVwriGJfHf1GQF9yrocWkSfrT5T7,J1AHJH4m1PQzsy9Wig2dosds2coBVjiVxyah1U71YwJi,GjaEFy2u8WtoYbqQb14gxVLpmAh5AXQ4hGcxVoLNvhiZ,9sSjuJMtKBssaWe6GParSsEGHGbz6GZZoXqCt9K9N1Sm,CFL4sJsY4TutuV2zbftkWjd5NYauiJu1o14r1nEzX1oM,J7GiNLczQR4JoYrRg9DEAYBkV3WhYiWNTPiZWnsGGsXD,FwwaGziZyjPwBY8wjWYja1q4MrnvApMjksf1hoopZFs5,AjVYjbp1B9LRXgR9Xacni3UMb655zNidPPJrMo56VgVz,GNXdHvmr9svJbaMAzyNiiw4JyAzP2gXptkrhs4bDcuy4,Hz46JmBHNwVvw9qC8S5ZeknUqBkPwG8KjM3BfeFAXXym,HLFVwGebnmA5MRBgUE3jKLycG7tHD3ABMyBzU1gah5jZ,95mLXWc5hbGHaM1pYqxdQBAurhq5RExotmygczCL7LVp,6dk8WmR5Q6zisPUCqfbh9NEnfeNzLhvCG7Jw1f2Te6yU,BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU,8Xx3VeN92DsZksHs2nXMiJUcR5JBofqmbXqacoeUTj2g,9XVKRT2D53LEDyA5jyhBLMEv23kw91iNrXBzvghUDfT9,BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y,9FVFpK7Tka3yHBQDvVZyKoKKY9bKmAAKVqkNf3yzDNA3,ASAxmEaTT1HFe3mVC3zbKDE4tuB28W7732XQrEMBM5W2,GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV,8aDaBQkTrS6HVMjyc6EZebgdiaXhLYGriDWKWWp1NpFF?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:53.400Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2,7jhhyxPUKpu42hPGSYwgMXbR2dtVJHKhs8DW3sAAgAvX,HDhWhQCBrSh9xNWmNtsTi86eWj3yCoEiaRodjgNydo1b,2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd,CZteCfBNqcGfiv5QWtJSnMPr5eqvp85ZMML93UkMTXaN,CsioJDbZethDNdy6M6HV5ECeowF8zm7BFvTBcb7FZeCt,CeaZcxBNLpJWtxzt58qQmfMBtJY8pQLvursXTJYGQpbN,FEBXGfgzkByWEb6towkM5cMXgP2SEii62wTJ9gjVFWry,5KqohoeGjTjyHAFJJywK4J7fkFuK82PfMyuseGgLKZu2,3bC2e2RxcfvF9oP22LvbaNsVwoS2T98q6ErCRoayQYdq,BxRhW4q1wTRwJkJ1C4NR4yJCRL2uusoju4g1bVenspZK,7Bqxw8DRkHJc1iGcxbXJFqH9NPtJABetRSFQJsPEYaJp,8WFduUYU7iX94E3ZMejpTXi5TadKh9j5qp5ez5uSBJwa,31KrYUDzgEQhEgr1JSNVfHAknWACcF97CtUaU8enKQsy,ANCx141SujgVdbKz9NTEH8F38qWsnyyXsVju64aU3qLB,DjZhjWRwEbfqDjCfUAY4Fsiq9Bfu1LfjnoYP6G4vcNkc,6fteKNvMdv7tYmBoJHhj1jx6rHcEwC6RdSEmVpyS613J,9Gx2jRszQQxTrExaoLxztgwsbMcWSVLRBsXGojHHAQo7,3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK,78QBVQz3EnpuzmY42LRcCkn7gSyuFEMmQn1m5bY1yHgw,HCtsvU46BnoksJX4Cawz6TfXocomUhEcBmnrxJqjfFoV,EUHJMcYfcUMjwp29UzfkdM9eF3NVWgLC1m7yRwif5427,7phc3o2pSpXCw1aA6j3QeDK5sqsKrSCS2iXTkJJaMcVf,AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg,D8SCjMdqXv99aZNEVewe9DZgi66TM5yqjSogsKnqsN8y,FV7dYygZZS9vKmZxSeCqUrNNkUXBBCurWaQM2rTqgSNc,3SFMAwVLThQ6S7L8GzY5o3RKFD5UbrmSM4nci8NoyxND,GkyKguT5rtT2dX5qZVj3hX5yrgGVpraeutu9bnzhEUyw,6jzoSaR2PmbV1SeAZmswFzEwQgf2mEUNzVr8Hnue6k7x,BCDdHonby65iduz3Ev3c9v5XjNkzyu5e56KRFHpBM4T9?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:53.674Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/2AXXcN6oN9bBT5owwmTH53C7QHUXvhLeu718Kqt8rvY2,3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9,3AVWFgZ2urZH62b7Lh7nSGjgymrmdb8N9LELvJ6vDmoN,GR2Fb1RPzX6xqwFEx1TF3hNAuckDhxvG21Vqf2yNz5JL,HpHVgYFGpr7oH5v3w8DEJP2GiyRAyWa4xe77T51LNd9E,D7dQeLnHm37vDNGcnawMj2gKTMRLvUaf1hwZ6GkMFFwm,Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr,4tgA77vUnDaTADqGJYhJYT1Qf8nnukxFGohoXR3tzPau,12jJHfqF1gBH82uv3hkiFcf98aSLBiWpUB1pDxKDHkVk,6NUiVmsNjsi4AfsMsEiaezsaV9N4N1ZrD4jEnuWNRvyb,9uSc8XrFbKJBcFpcsNXaWJ4vu6YYDUVf8cQTsJJ8u5Wd,FXcydxGeshsAw9FddHnBoV7aHFDCasXpyrebnGYNYKGt,A9RdNEf4T9x1eNPnEHFX1ABHS7J4e9kxBm43S3o5r9Kw,A59MtPWamLSFb4o6fLWprNAsmJbMSxQ3yKBoZcsXDCmk,GCiMqrBydhwQgWq2G7JN1nXSqz71A3keEJmXyVmadS6h,32Pjh9mVYogZ5KsLsuHvtAATWY2eXx75ZFVF1sLMhQat,DwHWBRy1wfmnawF5kXKwpjREntjTjtSn41vtpQ8skUN6,ForWDAgkpGS5CnvDN8YBuEcDFtKtuhiu7CDm4bpn15TZ,CuZDaveeV8Jm2vL9xhMiTwgGqVAAtYURaFNP1sEtUXdD,HMJMEdQZnXmxYmSkV63vSbksyvgS7fgpQwk9ZHMnLRVg,A8x1q9n16X116eu1qorFdaAofpBSwgxq2hJL8RhTNAZK,CzRKAECS3bkwn1RqZ1J4enA7tmc4w1fD7XgKQRwsf3Z5,8iXCpJ8p4poPf8kWUx59s5sRn476ABoFE2PXwS9bjCpB,4ZYCy1oqfeNeUuhPy9s5fuwi7hmLgi7LWy1p4stmAG6a,6oyuQiPzv1Zgsm6A6Mn6o8Y1f6FZZywJidbkJbgwWHJ1,97U63t3nNboovws4FXwFxLwJzgJPrjHntQUppqR1mEFD,ZLoHG8opsjPJUACcLKeuj7u5ZuRSmN9w2uAqdKSmfDt,DmAsjXoceoL5vTKZbYpTpXPo7MKm16FMfNMm3PJFiUha,6zYmmgURDdBKMesRvCgPf4aUUSddCqVt9YbYtnd4biFW,FQFJVDQZz2GtDEwipyLeknsBnayEWZskKWC69kkvxzna?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:53.930Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/B2WovDv1GRNk3MkjCBNd5mNC98sYYw8e4nQUAYPwK1jk,D19nvv5zz3v4vv27Ejmv8rkoKyNGy7Vtrps3738qw7mx,EB5C1Uhk3jw2AHsJcWE9iWkwFUgA1dGkHpThHP5fLpJy,8WwcNqdZjCY5Pt7AkhupAFknV2txca9sq6YBkGzLbvdt,4gNy4F3Ba2E3fkiH2WC81XRd8qN1ThHq6VSWWfgfWLoQ,BhVDrbvKY6AWzSLiYdeWAJB8icBVuywLsG2rK4LdnK6g,HMzvsEEmtzHhvZNw9uwbaG85HCTmFnkbhzUx16cy7ca3,FtNoSeaBbz4tjg4RPPCeVjpYRCo6k9h1ddF53YjR1SdD,E5xQ26CDKTMAZUaXmTPbfYAhpmcSWZkvoS3fx8GpCiqY,72M2oFKRDEFFNkkRWL24uUtVbECgKeLdaFaaF3VQYKer,3qCiZdvg6GeU9jr3f57het9FDVuKej4zv5ZeJhmDmpXL,DfSgsP9SNCWN4NjuGXvZ7VTkqjC54CHSpp3QB5fsYddF,5KKAVShG7te453pB5kV7mzdoSS1efcZT4FhNgARWVk4G,AuoC3GQT8F8eyMJHUNeDhWTaZSKZ8eP8S4V4wKv6okrg,FCghSj8R5h3KMU7PZZb9dWeapLfDAvkoejxXpYx6TGyb,BHKyty1uDDxSwAkhkefn8ZwNQZjfQrmC672D2UW874dD,Q2sPHPdUWFMg7M7wwrQKLrn619cAucfRsmhVJffodSp,5KgcZKZhJomKQsiDE6F8C7sGHyqyiDHUnjtQxPNTn41V,3nLR2KnqC4ZHmPbjJgZCmfKazPjyxZEeqQv77sctcs4P,DSUvc5qf5LJHHV5e2tD184ixotSnCnwj7i4jJa4Xsrmt,7ikXupr4buS8NrYn7mK1v6igwSCN3muQMFSTSgt9saFi,A6KHMiFzn9AM7VKBtVP4fZNY9bCo2jP63R9dphaW1vrq,CqmwcyB7fGor8z7As56yXBQzWjy7MnACtmj6wuLHgV5H,FnzKY6x7entQ1eR3D225dQyT7ybfka4PskBMQhb8L3CC,2AQY8FQfVxeAJAT1fQkPGbBzqEDCjp9iVcgGxvfydvdL,EirkZ5JNuZsRUTM5x5ivX4VpZnGGwNjvAL9cajNqxvj7,5x6WneWRWQ3gVFUC74p4XEpEgGScAXGKhXH4jFEkJERw,Bzc9NZfMqkXR6fz1DBph7BDf9BroyEf6pnzESP7v5iiw,7gkB2D1SqhUYgKrSpDU5cma4tK9efijHouYituABdJcG,CjJcygE7PMYzJXxD8pdycmDwnxkmPksJFS8GHyDzJ6x9?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:54.205Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/C9PUFGznjLLTDkwiAZeEz2cQQnPqeJfDYZhYTBeq4PMh,3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD,GjvW8JQSpKG5ogjyD3zozfaeJSShTajS5ZFrexT8L12k,4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama,89aDcaMGWCJ5cneEZKuCYiM2HXGJhSKXdaSNzhiJKxKc,BwmG7qfCbcLVMnJ2b2uNeUbYKkmbY4gXazSN4qRwL7LJ,BuyvQJ1D6Vbp3FTmKnuAoDzhHKVdpuf4p2RNCNbVEiX7,DQ9weJhfiU4iL5LUoeshDrm5KxDHCMiSbnnKJz7buMcf,58fzJMbX5PatnfJPqWWsqkVFPRKptkbb5r2vCw4Qq3z9,Ho1aSG6WGH1FfXdEHrK2f4Ggt1Hoxo9s5jcLMDqeyeBz,5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz,JAe55Dx5TRR1oXBEs8ergXGCsP6MpuDLQwwBF5dveVsZ,5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9,9sRL56L93yiyCJbn3a8WCDQ4dYZxiyzUPoh7uYZbwhQN,J7SLUMCEDcFBZiXsJs2LzxNMhsW7Na4ywKEVLqyVhqvi,FCiJLAZd28MNbSFTCqkBR1iFWcngutemqePio8wqFE44,6e7V9eegCHw997T72MxgwwJipZ6GJyZF8NvjkzT1rvpN,BUMh6YebpBvAh4by4oTGJUvzQ9CvH6dqPgrZvXFDMwC1,CoqYNCGKpiGgLJJ6DntdbcvKmqTZBrxdvQDrxDCfb9GH,31p1hptjhFo6ZD8oBqkfutNXQKGGPyi7YcEAfsyKW777,5CUY5PCuFZ2p4a1T8CduPBUZj6PmBhg9KRkk1B8QSv6x,GoqQzeAvbNJgNskyxZi15GfR26xGce6dCSjXZxKYqJsJ,CaysL4cjU1BuB9ECvhQ4yNQBVt7eug3GcZjndcJdf5JU,cb4GFRgEitfu5qtxfRMiqzsaVPwgbD3HEor4cs2jFpn,FzYwZT6nyUBuQCM18Z2XNeSvRewvY7oF2y7ayFZYzzpZ,4HTy7aTjPm5PTSEws2yWRDPX6gjWM6sC2dV5mv9u8JsH,Eq9tFRMHQ2y7pu9Cp1J8WfQMtQWxCm6KqG3E8XqHAxUg,GRidJQUTpJyU2HmpsqMmmRESXt8rsjQuMe7X2nG49ESe,2ZWxT3niYjyudmDMDVar9ajNE42RkwYdzZBh6TiMuKQY,FnHWfV49ywCtGCDTyf34AVN8BiXxcgXUKqLctkrkP1gQ?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:54.517Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/E4mTPviiffTop8imikPQUTXG8EuRNvPHNPKSodKhn9bF,7m1NxFzi92UgNb2hMdxq2RQDe8Nf9rnvakoYCVwh67R5,8qdwTmEjzD89tCH51APoQz4mTHKWBxkVNBsne9D1yx7e,2SsqUyn6b56CVFYPuntD7Yjz9XMZVVjEq6CFySjof46c,AFaYrFH7hUYnkv5mbvbnRHwX29M9JzUL3ySGtQz69AUv,6AjUZ2FxgvcuD4Qqt3LfXjmk1K8bxh7Ysu5nWDh3fCYc,4R8CiMnJWDNoes3fQi1ccPFJygPXazaHaWpHrN3rZeNj,9ZfetbdabUQAeUHAYJMa7jWJGAtbtWLKma8XEmVhAjaY,89SBxUToLNADYgVS1L9WNYAnnfvxJkgja3U9e1VRBhPn,2DVbU5h8JCd37gaXAJUZ4t77HsjJW22LLduTZk7GSa43,FktzPPXejbQLNhbBQdqJyJbhmwMmcykzzMuLBpk5X7Gb,4MWjp1aBQqE9Y6iC5cd3NrVvWWcHsN2LgpjWYMDK7u7E,AYzvYWV6Q2pHWs18JRAesCZUzxRp6JVg8WavWbVmk1Gs,FpyosQzp5ijfrxqqBVNm67rfam7VsbVNAm7PUf8Yvt1c,4RLTAZp37cxrx1Lj5fo1gZn6vWf9PoS8CWVMMBbJBubR,AtVn6s9uciXpzCKyw5hgTBKS8djSmuNxDZT1LgjdrnRp,6qUUCwD9fyRafora8XVmdApQBxCkbUiZTMkcYD47rWsS,5KXE8RMF7iW9Ptn665AHfzsMFjYb4LV2Ta8eZEtsTwWC,G8kgi7aUpeX8EVR8VMkrth9SKEv5BietWC33UjAiiMGh,8ewuF2o8ACro7fqWepZ3tKhkbBjndZU4Ldk9scRPw83d,5oSByAGL48XNMyGMkgWni58kFKvLjES5KCdMmYTAZeVu,6e3jZLtf4tQbWZm3f7A66jF8tfZn6MRQVrbDFgcNWarA,6Vu44AUTKggQQWPd7iRigip827qvTXkwo7Lx7Jz6byDP,GjL64phbYz8E5UxuFtfCGNLXU9hsrG4aja2zFHJZtzEQ,Bp7BdMt9en4Tp1CLA4tjGcKmZE7dfebm9Jd1nKdfVivi,9MMEuEoKTZCL3ivaRiTrztVHcUN6k8EFUXbSvzazZoQh,9nxAnMD7K78a9RMd2L3w8kQT5u9i7gsvV5aHiZ78sCC2,9rJezwX6hSnWFgkqtn7sr9nE2ubsz4xEMXnoeFbRrWE9,EmH5x9y6JZVZWzBHcNiF9tBrWz4hhNKNpuWdb2gsT3LL,6tgpinsu1Mj5tr6c3HE8BXCGa1jfTtX86jGWYouKwrtV?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:54.785Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/2m39qTCX4tXP9cZPuEgdHjLuyNZxqZxQ6NzksvZXG7qx,HdE4jLV6UkjEyaowteJteLc1o2Tk5Ke5REsiPXXzLx6Q,7DBtNM8Ac5aPWBGPiLvom3MkTn8kXwc4pB5vWTFiHqv,G3BG98pMF3rXVJsvZDY3gHWsFcPNyW841R8MCdsuu2Kz,6XBYZTGMVRbn9F8jAhZUxy4k5PLmB2HTTxgMZXVZZvcn,3Ds3xGxjyhMTwaBDz9jAkMzGqz5rjxyyYxd9iHFFrt9K,Fy7C5rMaUKjSpVqALcDcvUT6AZsMjhgjVsmMQkJnoXug,2wmpZWFjs5LDeT2XybtRnWHaKaH8KqR2CQBLokLnqMWU,BLNidhiuiovET21aeQtnj7wQNdXdvPSeLo3ZjUCqKMzK,FD4NPwge71aEqp1Hkpd4Kth53rug5HbKtYDtqE64Bt7L,4zHazw76UXaEFKj7gZLPQbvb5MQWy76CKTE9b9BMUsLb,9s2bQemd1rBCFKw8ea9YaA4kaidqcrKMQbett2fQkGdv,3FnRyXVLS7E99uEMXvtMKZ8qR554QYiyJhMwoHekwsSJ,BNpwtuYGve7G1v2NFaRQVCFvcU4CzjvwAmdUxEVQYvrd,EqPDoXhYAgtupSPYUXnGxWyiGNKH1ZiFCVqCDJvQjH9k,7Bj2Qa7EX1oQ94dBuaZvj4J71vMu34eV5ceywcwCJyAq,BAQNYSd2LD1VKZ4oCQtsd4WkNNkGFPARDq9jX3Bykfne,583xuMPHi3hGCmtLwCsrCJVUbZuaazA9FLwcQwUDZhJ,44goD5iUuiUK5xuGHDnW4jPHehADwtYnxr8qxGi2XYsR,HCJQeigNKtXYAhtaTUnBQVdhePZcJ923xT1yijvhFVad,6kmubVrYUuQQWSQgGU43N3yXxWKRQv7WqhqrM8LGuVKw,2kbZSkxa3M7VAWMnZDqBNarkFFBYUyskeavXnq1oK3gT,74hJkM2dqyvJ9koQtW4Jbs1ujK7uzKhxYTJMBxKfcjLk,2Eu4hU5dhikiZMYYvzkuYHvgHesUBLevy4KKEWA8aqY8,4juts1P1zDpfZNC5gU5TKS12secEHprMTBjHAEJ5Z7sn,8aV3ztoncsGRqfLUihY3EiJDAWc9vVYEFDSz5K2Knr9q,Di7aTseBoaTtjvGudNDgypH9AvWq4Qzd9CF3XoRPma3Y,CheJUxVQrmpeb4UFWHZ72afQPTKM7AEb8giyzNR7cPvH,21Kw49YRGvkzZa7YnBRGfoiwMV7RCoj3QNrTi8DQ2bm1,Ana8WQqF8N2scCpykyjDHd5R6fTH9KQrydJrpnUdL3kA?include=base_token,quote_token,dex&include_composition=true",
+      "fetchedAt": "2026-12-11T07:19:55.151Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/coins/categories?order=market_cap_desc",
+      "fetchedAt": "2026-12-11T07:19:55.273Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/categories?sort=h24_volume_usd_desc&page=1",
+      "fetchedAt": "2026-12-11T07:19:55.390Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/global",
+      "fetchedAt": "2026-12-11T07:19:55.475Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/coins/solana/market_chart?vs_currency=usd&days=30&interval=daily",
+      "fetchedAt": "2026-12-11T07:19:55.576Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/pools/megafilter?networks=solana&dexes=pump-fun&sort=pool_created_at_desc&page=1",
+      "fetchedAt": "2026-12-11T07:19:58.269Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/pools/megafilter?networks=solana&dexes=meteora-dbc&sort=pool_created_at_desc&page=1",
+      "fetchedAt": "2026-12-11T07:19:58.548Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/pools/megafilter?networks=solana&dexes=raydium-launchlab&sort=pool_created_at_desc&page=1",
+      "fetchedAt": "2026-12-11T07:19:58.817Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/pools/megafilter?networks=solana&dexes=letsbonk-fun&sort=pool_created_at_desc&page=1",
+      "fetchedAt": "2026-12-11T07:19:58.995Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/pools/megafilter?networks=solana&dexes=bags-fm&sort=pool_created_at_desc&page=1",
+      "fetchedAt": "2026-12-11T07:19:59.313Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/V3MNEBevaWZnki7obQNAJdgzHDjtZ8bsFWHVPE1tokP,F86BqaWb2UnV5rP5oBRp29YzWgPYWuZqXWhL4sYD6p1A,GCs8ZdtgP4gAoVxTWiFBuHV4UrQNbMr2Y12sTNxfK4x3,4ZMYiP2WqrxQGnjktg97C1Ko6weknXTvLqfLADPkyrLJ,A23HLx2NBZSzMTexk8G3zs9eephTNGopwcV112swoHLV,EMUCDMw5rquhiqXcFCYoK2h39YVWPHGTNoCnakrjQY1C,54QtGPLPqXCA6h13HtY9ja4fogRG4tj1TQqafihWYr2z,FiTCfwtsws2oLCqJpR8u2hAMb7CbZWkoUDra1Fxzz4dJ,D1ivm96Zqoi3aMWoqpSxM1viSBkaJehwuYbA8agMdEmy,EY3vDSumsHH7yyzxRTUrcBGhanPcPhwKqZRddWDz7B7D,C4UANe6e8Y24MhJ63nHvcCcPSdnmyrXSqh568fnR9psN,B8MGtS9xkRcLVCeXSvrdB1kh64V2PZqUNkjpnKs6J2Uj,DB89TeirKoCEw65brVBVWyy33dvBZqExYkJPnUbrhVYn,3ZoeCaEBUHq51aCcMuDTFpViGnNMnXLjm9GzuaeAd4f2,4jBJwVLzL322ywouwwvPwy6hmxFtvn9P8a6oZS8vTA8Z,ES5MtJ9p52oVJNBi33C5GrXNs7NdCHT4bCs7sfAPZw6h,FNzR8BCuZxXjw3EG44JP9o8fYH9edJTg1mLkjQAsZfvL,417NHKirQsvv9cq6VfPd1p2fDDRQs1Gsynm225YGn9fh,9f51uq9XpC57EKhBZ1fmfPRuRNYFMR2JcYjyftcWgaQa,7oKba85KMaY3otwSxkvgkgcuEauZVu1BbXteG2R1Mcxy,AKukxGac9ZX3YmKFzgn5yq1ZeYvR7jf3mBd67JQCbKsh,G7YMzcABF63sPHDRisRiV4J2DQRVLtd17VgsKcnQQM74,EX5sU42WSPG3VTyrvi97tKsJr2M3HY9VAZH4AhPB9zDw,HUuJmbb3LZC7ysBXYeibkxv54o7X8xcWUdyKpYkTEeCk,CccXqCuy4D7ofGETGobmR4e3qRKhtuFXP42psrLSJTSu,9guHeNwV9ArHM1niKwnwjZDb6EapkGeYs4zN1NM7z2Ep,E3egygxMbKDqZsBQYrUb8MMxY5kQCQsoMN8wxTTsAs5L,FB3c2ySVYkroCncAMRCoRHBY6PskjQiQHXQUp1xosfJ3,EwkKH5dg3LxX47KkhCAi7p53hqDzBNLpP2wkJ6WiVDec,G7qatexwb6fYAsygiqwwLa7XRhGCFbBJNo8ZEdhvBdio",
+      "fetchedAt": "2026-12-11T07:19:59.555Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/Atn24XrCUbQYf3vMi91RqdwJFHpvJYPRVQWhweSWRDkQ,8DwfDJvR8oWhkj218YYRnLWGM9dqttL3hnBwaxMZjFe9,EvFKcsFtE4GnagSFccYfBvBpHR4RXFjzcUyA2nW2Z8qs,F7UmYeXZSt3o6PrJdzDuZYuYBPoXYdLz1YcUnv6j54e6,4TvckH7M9GP5Dz4BRkMcCtPfrHhYDxWJK5WGo8U35PBA,5R9P1HyJFevhL6AotutqnpJ5cbTWjErrAVTsY8uLEBjc,293h6Kv9MYH4caoFbsiKFwvFpNsjYzEnUimvn43bDZrH,B4kBExutzVnvSbwxgHSvAQHikb5eRy7B827xr3fUPRvQ,DGRheG15ZX5QTWwQHYUfGmpVMVkD2rqSMMzzTsRT6pr1,4LhcdsLWdjiSDy33y23QrACXEJDuvjwahe96kQZ8d41r,BvV6NdYn5QVyb7VJd9Woa3HXWExXtZyJ6FGDZAdBhFg,DphdNyL3evdCksSWfPEdD6r6t1VYRAtSbBsXydNHYubj,28tqMwAcsAonEXETi2qfDmWaV8jEKqTA2yzFS1N1Q27t,4kx6mhrJ4FV7YTGCqikL4E41yqgpCoRcXL1YgPeHWH2C,GWcdMtJobLiQt7h8wc5Yaks8jVhogyfu73pny6n9qdDr,Fk3VAf1mJg2NnZ3wa2Qy7xdgWyYyiWTr8DBnz6jq3mq2,FJBgtTt9zqhyStMf5zzpr1iAWj15MCfrXtqZXmKv4WhF,9EGMPE3fYRTAXYBLcua377gpMthkzy5GoDiwsbsVPZDn,EXpCqmcHiCKgrzURw7Tuewa3inFbnZoENPbaFwd5VCyC,BaQxYAwRWKSoftB2wPf3orA98rULVyfymf6ukPahAS8L,EazF69tTbW1KFqR2n2i9R3LFc9q52hpQVu9BArRbbbtM,5LzdtRvJTsK6Yw1xGEW9Rj4fzojZHuK5BSv95ur32fZL,CSMyLL3U2x7PTmbSGSKsj6juZMC62E2MibYSgtAA8ySq,5B6MMfzZTsfQiLtL1iUwAARvKif7YjHxfL4jkbGcbgDf,7XAWAymM5JHiLFm2MVWiEcMax5C5qfs2zb1Yi6guMSTD,FRXEDuhbzbJ1TvXFzgv4SNp3Xyn5QkBR5E5ovCG1og2W,9HVzyRtNHNZypiudRdJnc5WgLuzrPejE4pJedciws8Sg,2Nb53odtk6nDBxtcZtJ4xT3x5N1tN7oeCSMPqVsZJeys,2DqGBRWqzS6FHwGdyGPjAUCt9wV9iXwF3CnBuUuybiH1,V25uvgS8W3V12cmB5sDEmjHc4CSE5ftyurjAEWicanH",
+      "fetchedAt": "2026-12-11T07:19:59.744Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/B2esRijqEy1cDoBauqcy9XefFmZaeKKaiqEj4qgWb9bu,4KrxPjnt3t2UbyZMFB1c9KiQbRzJYXwAx15zrHGEPCjf,2eGhLZyGcT9qvi4vbNQzqzCyM9QLukw8CrqXzLyD9cEW,4wmp6hafKEqbxGtso13FZjr63gWDYseRQ78uhy5UNjBc,RHUSoNiAvZY7HFJUzCt9P2mfM6Fa6XDm74ReWBR6ofa,FjQnHdYfSr6pkNyoMhFjd9XfE6CTTxNbZ5EjZvS4auNj,Hh2CGBAMgT4X6RoQeNo9KajGke3nX386hR5EpPR38KaJ,HUcNjNUc39kUZSxVe9aiH5iF9us9G75s5Z3wJG4gDcp3,C4jbV4mwBjywPiMEp2cdzukkwRdaRKLZhCTZRCxBDu3y,9BPt8nifkD9ChnVbCj6iH3amuQd64Knnh1xQT77YTi3L,8a3TB31ANtW3JfeuJc58v8iTkBsFsguGpJKoC2Z3auKm,2mKsMqP1J9Hren1PUqUQAx9i4pUHM4KhDQ3Uqe8LcbeY,EkCQZWEqjHZtKn2JmUbW91b3e5tKbGfacdG2Kqp9iSCj,8fXNEd13ZQdP2TUM3NPSBY7sSnZsehLGvghWix8xsuX2,Fq9x5iGWfpZAJKZjfpxAbLrjqGZd52SH9bexYSTqabia,Hw6f1TimN5eKxzpusiLyGixgBrLH3oHjUZyWwHSARxpe,5eRQLhFrkCtWb4konEPWzjvZkJY8mRYozQpMc6k5mD3,493gBLuRod3wjEE1UThRVRjfzHYwp6KEGGdxUGPjnPDN,7t6fEsonUzbc3KswCoBAFrSfmfDzHDY8NoMWwxrtVyi2,FFba8qiUQPc2hEZk7WJWX6DdJnCYjhwXRa1ZktbSZKSh,7aYpLWkaDkGs14JHxWijf9dvRf46NBjsNZDBHiph49kY,GmmrLvEngqMuzncy5DahgPtiiG1Bf5UZaefsWN5EXfrp,5A4eeuFmukLouuyFft5uvmoropop1n7HkjeMMeqYxw1p,2Zt2WaHTrDB5jc8Z646Lsar9K5zDK2PMNfxMrZ762JS7,8bdP18M3jaRp3DKd4s9xetpie3uEiC3JvrRi1bGPUtCn,91Dr86zBfXAX1ag1qgseC2tsYJmUTCi8aGgjsbATGyMG,nQBGNvRQEUGRCZSKorVXZdaZZt3rwiwV78mwkM18EWn,3kvVuYZLDhKVeZpezoJY4vi8uuUytVrw75ZW4s7Qnyiw,5weZzHa7EbQkiWgjGgzAbSb5mkB6RF4wngSxaQ7dMXvw,BVgdvj9kvgFbigDbrDGotJpu24yNX2jHCiowiK1MENKg",
+      "fetchedAt": "2026-12-11T07:19:59.945Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/41Ru8coJntDZVqi22Lv8eJESHVdLaLQak9a2ByaU9soR,2i7ksmaVrx2WzwZAiFiY85a5Myoa9E5eMpavyQcJTZ62,HNn1qa8uM5sgeouMrM17CBktSez8UNdxAopJDcoGGh5B,7ubswU6d7e56WBbqeRKB8zmwL7EZ8Fg8kXwkJ76mhW5q,66hJGgeCFjBnpxWbdCDjyP1sXqW4FVXgUNpYAZ5Wmgpr,H7tkrsczCegeotDMsMWwoVqRZTYsEWChd1fY6y3NdBaJ,AmmNZevWA78jUrmrVQ1EM7u5in6uGKH2R84WUwzyfpU9,F3y47zBDu7Nzs8gB2wPeG2LAdYfigFTaQ2QaRJa8FeJV,G7gDjNfVEmJh9oHhSVHiJop8VQ9zpAadUu5T5KXkRdbk,CoDdzKE8C2bz1totTioPoNS7p4EScaXoRW7YSRJ29G1z,AE2AR2WkSZqwp5f9KXUBPHHqa8bBeTtKHvPag4voCVwr,A7T8agetkbicagvcr8ccYkihNtp1WLUs6oFAVqGScxZa,13WLvQ5zvvwk2BhpricQ7haatx3RFDme9AKF63m2ZLyf,3SLdD33x6hWho29RcYz3vCxX3NTNvNRQB23spZH5qMtp,GHWaEqodLa85AznFA9hbFrn7RsVfZBMHsrBsdijNH7Up,HdHURRz5Y57e3yy9v9SkTaVdEMRgdykeajYankq5nWfw,2wmpQpomTNTg3kx8RZycxkhw3rFW7NeF6PqjoFHzR7DH,9edw2AZKU8dzSXVbhCVcZ2GSafMGXNTfhWZJmcNxHZE,ELDg2qVXVAiMXC4VTnJYntTTJsgVocvC3XkSfw9swu9c,GcZj3mfRqhz63eZ3dzCDCzTU1r5AohPUH1nvnU9oMEXr,6QUxHx4LvyWz5bWuCGrnTtz6xCYDCjmJKz18utX3Dy6G,CudVEQpDG1b3S6FBNs3kK28CbP6ozc61TuFnmtck4bmM,3zJvAx9YysDsc91zToVuFtEBw6YH9w1YKRz5SLyje34Y,85hy8FYxcnqtHnauNeBYnZ1hTLUHcYqCaxE7u2KUrvi3,7EVyLPaF99qnSpKzHvdZrAFNQdZGwUcfQekB6VfMaxtF,AQ3R1UbvSfDDm41jH8tLT24pUE9CVZwrHb1y6srtdVBn,Ao4EMJThyThCRekj9jXMfuJ4KcLF3TSQC8UsGBMHd781,9czXVAiDJhKRHf2N5wUtLjRZgDU5w9YXPXjxjAzWyRsr,9k4XGcve1RofwcxWFYAjUu3rEom2im5t5JncVTd5Tgmz,9Sp8gcohgLcRJdr3Wx9JTNaVg9ABFhY68dX1vbY3Dwsu",
+      "fetchedAt": "2026-12-11T07:20:00.149Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/pools/multi/921K2HT1zQSqCrHYyMuPzrTv9Xv4ode8xagJaUShM4LR,9aA6bYqZZX8oVw2XXxtNATxEshAobAdAGpWVp7kctMQc,Cgp6qY6XqxxibpvFEeNTs9vhSjQuRmvjDj2iVdZt5BfK,7zR69EcuehrsAEFuTKLRahKCQDhxMbbWaqLMzGM3GSqE,WHj2opU8gQkLMNiSuYW1ibXR5WR5Ns1Nj8EE8RxEN4e,J9fHPaoGevRA6JKr7ZuYFjTAoWF5VJKXwKRf47uACgds,4yKSdckkV3sTkwweFrfkCwXK8GDtM7bYqMoJhivnDSND,BrHem1X5YKGwGuKgFfTkgLt1tGJCqYw5NcZBWoY84fnn,6EihLUrKMthxyJWx8qRX7o5Lq5Uv8J6MarYhP8WJVkKx,FPg8iwcHcaExiy6yfXSJM59LBpeRyfX2RFScuLygKg7h,6FgQsZBJkuvuPa1hQnxUvAj1UpfzRQoJRt8SKaveMCeZ,6bVL2GoERGKF3UeQh6un49PZcfXYhqGf8B8mM3CWAACc,Cahieh6LgAjACSu4oLW8wJswZm2PfiW94XzF8MFv3uGW,CqMbsS2ok25Ck11XDqDkwQU5hqkLXVst8mTAevUsmRch,3BeDHfBSsV4R4B74z1rNFrzm4FVnPnJjoNXS4AugPb1K,3pfV9JHkHphEc3psh8bza6Fo2L5ndVvtjjadZmVB6x4T,CFdASnTGfpA3Uyz3ztHAjjqP5vZWpHCfHiZGkT5cyaaH,8jTyNPwYtNXvbf2aUp1xjj457qfKUbKVVr44sGLMcp9N,7Uoze7kDVbPDYBjLwQnqmTph5zZEZytobG4RuwtnsSbL,FibhEJuDQCKJWuu43QmGTteuko8GXqDMFg9c3wzLepPG,4wxd4V9LsYhW48xj6XXVvUBG7cyd2YY3bpciGRcd7SW4",
+      "fetchedAt": "2026-12-11T07:20:00.338Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/tokens/multi/6NgauLLQesGxiCMTB2UHXYwcjKLRiwLPRSWQiEjiadai,42M2noGTrnv43v39rnwEx6YppvvpQmgytEALP7ApWMAP,cvR5oz3d2FwTygpjZhZEQ4C2681s7WNPV92zmd3MXdM,J7nKzgxzeE11u8QmYfrvAFczXGutook4Do749snRA777,FqG28ECbiTYmFZXj2NJ17qkFZoM5aktHKqSekgNvQ999,GvW2hfrumC2CtyBwiBfL3fSHktbdxFmJYq9k7SnNdUNS,6nTH1sTTQcJqhqhKzf6Q8CxPSRyvsyTnvpVUkvMyo777,FZYWkCgipWuqobQCWSuRR5Gqr9iSqCYk9kc8QNYQWKSR,4LUgcKyFRzFuDW1FmhhokQ7CJ7yAx86svdcQJW1jpUVo,AaGqgSqenrRfd8Y5SKSsjJWecaMA7prEYs4khBkXwbLp,3fSL1k9EsEAocNuaQdcu13YnyXGs1MQPCwEAgghx9vi5,H1yMsCzEWWVbtTMxb3cSHtgjssLdZBfEQoLkqJwmSaga,8ezzVG5tCcnniLz1AkJMyucJXAgHXtAiZSqWchmyNM1H,J9mxc1LtadN3H7o3KXtn4VWg4F2M2WvorLzyH5XsTnGa,FuTzmZ3WPcAmGVB96EN4Zq82H2UQY3Rjyc1g97bJNEt3,6ibs5pdmiS61NBok2igD4mricS5pR3PPyRqG5Rqt4KUp,3XicMFMGza3VY2AXZr39rMMJswf9MQvqA45kjgFwksss,D42jLe5p5i9ACZEawX8RkEAGZaGMH7fYHdayo4Uen8My,HSeXKjkjAnkVF9b9v192MuC21wPzsz5iM8ran5yvN999,4ofnj6TUV1N9ZMZAHe2ESfw6EtmVsYmj7NB1ZMXY73oL,5Yq21PMxawcqDcpnwywox1mrny4JFXfFsqRm8MPXSTNK,5oh1MvPhjKURtNnGQuPCvXTGHhcAsAFKueRiPuaR1ZZK,2PUgCGVXyFohV48zJt8pCtrth6KtJVmxt2MyDZE5k7zy,C3girpdnd4PjEA4jJetx4DX8aQJUFX27sWPphZHe7RVg,DEvowCevmywMdGHBYZySWhLvC3GNkToPLndppBZ7FGWg,8XaTD1D2DKnE5XuQa14V24Ee1swBB4KT7rSZPihafyBF,FvYsf1vMQspgMdSCeLXxX1zAhdosYcc8y2hK8mVGL4jo,EoNw2tQyLd469BjwbvBxkZBpws6UPAGDC8oc5bCJbonk,9YFS9NYU5iJL4uxr8UxTG3svek2fhwSC4Bwgi5EnwaAM,AxvvcEG3GgJJ5az8gpTsdCm2qPXBABcwRC5Bss6dBAGS?include=top_pools",
+      "fetchedAt": "2026-12-11T07:20:00.721Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/tokens/multi/ACXgUXdDMQmaaK652Wwx9votvFrTPfVsoQWJWPVJQE8,9PZM9DxERBFJETTwBDDqG5C4WcPSgeKBn7n1izPdpump,3nidhnzJMZ6VfbwTTbWFNAF5rDfZ3JTXRoqACK24pump,VzHH4FKZMKioybe9Ym3j2VS5wk439mdyKS8QjEDpump,3vmF64cm5do1yJazvQaCjxhMFW5YUsed77N2oLxApump,AoPjoGjZdTT9FktLi3abWLPyJ3TnDwLoW6y5EwJTpump,E3w41Q3XvCZFSd9vNDMDqF7d5GHidFKipJGxZsjrpump,4omqwGELdvTJ5UMec65SDPqYfjXPGrMLs6hDGPrcHKeo,8oPRsbKhVjc6STvf1ubj7PeYPhrPYZyWVTceKzzapump,BAj3Tg4dxKKpjhyAPgf8CsvvmeuBfr6U7uQn8rbdpump,Gt3JBSd6rvF3ny1oJ7ot16rUu6QxA1paVSGLjKDJpump,BmWKvQ2MjrRX5PhHH5HgB7hFgy4pw94PrAvSpEwtpump,FKNAhEvYp1JTBiFwF9QApTRPpZCzQN1D2bkYmy8Spump,31M6agC1niYTbAZMNFdZurQy986MwF89Qk3weuyBpump,f2ebN26hHouTug8V6AWNDPZ5jxfY3EuCZfqCviypump,3cfuyz4btqaEb6iMjt3smb2RjcTPM6CnogGpSwH6TuwC,A9yBdkTrk12zfq4J1xRTwX8ReTesEACeJJk1Tfgspump,913DwHEjqshTzyxkSy1hBcQJNeebjBzb3XCWsYpDpump,7yunQTLJNVEi6RTbKPfdNZdnG2YPrzS6MJd4dDNdpump,H3rUzq9m6youHLtK4swrL3eW5icZdPdZ2Dx9CB8Fpump,CtC9E4KKwektQVML8gUVXXR5E2ZGYYuTybANUKU6pump,4abApf2WtJukPJ6QtweDTsxfimQC8FZNZwNA2LRqZjcC,AEkGJmoxxLVdHkRqJx1yT1KcedtoKmeWU56RJijb8yeS,8sqPxAjrGohoLxZ52bHi27HuFZboVqs9Q7hG99kAM5cc,8h1pxxeXD2ZiG6aFdYqJidNfcgoGFLvZB6kM4TKHDUR3,GPD7WWx5E9nKaVYZwy7mzHtxodN3fw2N3U5nksh2WAbj,C94PwvSaidTiqCnyPdz4K64DLzmLPs9xVTMcR9TSUzCo,8pxadz11ujMNxryg1okjNR3Mr5Lg1gar26uH34UY35zd,9samLvVUGaNfSNDPDngKNgRbL8jfgsfDJr3ME7QDYLXH,9VfbtgJf9u2GR5rbymf5judpUimNiQ8rp1Btcv9Tddv8?include=top_pools",
+      "fetchedAt": "2026-12-11T07:20:00.957Z",
+      "status": 200
+    },
+    {
+      "endpoint": "/onchain/networks/solana/tokens/multi/5kBe31A1a6U9Y3Cv6dZ9oPXMTNRYJd8MRTDRxQPAKs3o,EAymYcyHW5xHfLgmK8C8L632DKQTC3CEzop63rthhdEt,CRufFqn2hbvFJGPaS5Q3yUbKxCAmSg6PyGe8wAWQN7NF,9eh7T4Jn8Fiyrgnaezu7SZA7n7sTfzc552Wnvw5FHcRo,2wD1W3ose7LNNesRNzxwU8kVEk7tey16kR9nmEshW4du,2NR43Kob82ir3HK3Di4s23rWoxg2aYCdDpbaniz8jGY7,BtHkEWYFKsVkho7ruARxySafv7vFKr7Fup2S7GRxv5J1,J72DCUYeeNqZLsg7MtFhuiajTavV2deorvqir83YETCH,BF6QZd1yM5RYVCkgqBpWzaNZemrcU3vnNWVx63WhETCH,HnGKajoSxh3Hc4w9d17tjgzKQzA8u3jnjzY2Aw8n7ZMC,4RS7F3hni7ffu67uLBRMdyHXqf9fLKNvxdEmhCptZxvB,DGCEJnLJogGqc158Pns7CL7PubNMfg8Sujm4gUuu5vrA,8fQXDDNUzBJuTBm9s2iNdmE6KVdMFAQYXaVBioiFMuzR,J9VftnLPH5ojDSJfgNsScdY959MrfLCeJKpLry6MShjL,9mLPQ6MNEBgA5eX78MNbFpnoBoq2nZNwFgpbcGy2izzw,GZKaSbEM4Q9p4fw2CcqLnP8ngatow38J897zL1vRXapB,ENfMavKZS8XUoBBY45hZLBdxj9p61xi3vWWYAzGZpe4R,36jfW8p5q9Cuisp5wR3fTvfchhaDh4Si2gM9eNhHtmXq,4XHNwfpRkQTjMKriwGP2aJ7iYwk3L442EcaRzEZXRq19,HGgx63BGVVT8agheAphd8cKEAFQYhi5sAyaRbFJqu6Hj,DnUDw1CeRSiKmRs35T7uhw1uqzvyeCmcvNuEMi9kuray,2BvPBKrXu5UcBX4rFdDyakqTmayAyg1bcpD3eJobnrBA,96Rcb88c51gH7FtmNSoMGZ6fh9bPVmFSriS1Tr3zJray,7z6YUPmE9JMVZZZis1YdPDBB6rkQUSp57YHxPryUgjVy,Fx44QUVfnDeER4Wa21eHJ2rNHUycHfny3FU4ubqMeH8A,CYAp9ugGUzWgTj8eh97Abx7d7ro9vG3NBzJ2ZFueMEME,HSDxEzHFVybBpTLatbL77xekiuzBbpF7pnuy7TKkq2SD,5Y76GGQxh2759KYTJfts6o53VpYEg1CdEe78wcJxHwFF,2qSrQ1SBYdMe7ksrcSAFuXknB2fhtmSuWbhVBfQoySyk,9HdovtgvsSScBUWJbPY7RnRwHQVHX7YKn9LGGW3KLZgx?include=top_pools",
+      "fetchedAt": "2026-12-11T07:20:01.210Z",
+      "status": 200
+    }
+  ],
+  "disclaimer": "Research output, not financial advice. Heuristic flags describe measurements, not intent. Data: CoinGecko API (onchain/GeckoTerminal endpoints) and Solana mainnet RPC."
+}
