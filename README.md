@@ -33,14 +33,18 @@ More in [docs/screenshots](docs/screenshots). Demo video (2:23, captioned screen
 
 ## How to test in 60 seconds
 1. Open https://gio-flowmap.vercel.app. The banner under the headline says how many snapshots exist and over how long.
-2. Click **Divergence Alerts** to see the Liquidity Divergence Alerts with both timestamps and the cause read from token balances (or an honest "no pool meets the rule").
+2. Click **Divergence Alerts** to see the Liquidity Divergence Alerts with both timestamps and the cause read from token balances (or an honest "no pool meets the rule"). Below that, **Recent alerts from earlier snapshots** lists alerts from the last 24 hourly reports, so the feature can be checked even in an hour with no alert.
 3. Click **Volume Quality** to see which high-volume pools are hollow, look-alike or implausible, and the measurement behind each flag.
 4. Click **Reports**, open the newest report, and press **Verify against Solana devnet** to check its SHA-256 against the on-chain memo.
 5. Open a pool (for example from an alert), and press **Verify exit liquidity on-chain** to read the pool's quote vault from Solana mainnet.
 6. Check `/api/health` (CoinGecko reachability and snapshot age) and the public [data branch](https://github.com/profit44/gio-flowmap/tree/data) for the raw snapshot log.
 
 ## History coverage (read this first)
-Flowmap's stored history starts with the first collector run on 8 Dec 2026. At the time of this README update (9 Dec 2026, 22:40 WIB) there were 6 stored snapshots. They are spaced several hours apart because the hourly schedule has not been firing reliably, and the newest was from 04:05 UTC on 9 Dec (about 11 hours earlier). So the baseline history is only about one day old, and some comparisons (for example the ~24h migration baseline) may fall back to the earliest snapshot and are labelled that way. Nothing is backfilled.
+Flowmap's stored history starts with the first collector run on 8 Dec 2026. Nothing is backfilled.
+
+Checked on 15 Dec 2026, about 13:10 WIB: there were **131 stored snapshots**, the newest from 2026-12-15 05:19:50 UTC (12:19 WIB). From 8 Dec to 10 Dec 11:20 WIB the snapshots were irregular, hours apart, because GitHub's scheduled runs were often dropped. Since **10 Dec 2026, 12:19 WIB**, there has been **one snapshot every hour with no missed hour** (checked through 15 Dec 12:19 WIB). The gaps of the early days are still in the log; they were not filled in.
+
+Because snapshots are now about 60 minutes apart, the Liquidity Divergence Alert has a valid 40–180 min baseline for almost every tracked pool (349 of 360 in the latest snapshot) and **does fire on real data**. Across all 131 snapshots, 72 snapshots produced at least one alert, 112 alerts in total. In the hourly period since 10 Dec 12:19 WIB: 70 of 121 snapshots, 110 alerts. In the last 24 snapshots: 16 snapshots, 31 alerts. The newest snapshot can legitimately have zero alerts (the one at 12:19 WIB on 15 Dec had none). The /alerts page and the overview therefore also list recent alerts read back from the published hourly reports, each linked to its report. Each report lists up to 5 alerts per snapshot.
 
 ## CoinGecko endpoints used
 All through the CoinGecko Pro API (`pro-api.coingecko.com/api/v3`), server-side and cached:
@@ -59,7 +63,8 @@ Read-only mainnet checks of pool ownership and quote-vault balances, and devnet 
 ## Architecture
 
 ```
-GitHub Actions (hourly, .github/workflows/collect.yml)
+GitHub Actions (.github/workflows/collect.yml), triggered hourly by a
+Vercel schedule via /api/cron/collect-dispatch, with GitHub cron as backup
   scripts/collect.ts ── CoinGecko Pro API (≈26–40 calls) ──┐
                      └─ Solana mainnet RPC (read-only)  ────┤
   lib/engine/* (pure, unit-tested) → latest.json, report, state

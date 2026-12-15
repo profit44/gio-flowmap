@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getLatest } from "@/lib/data";
+import { getRecentDivergences } from "@/lib/recent";
+import { RecentAlerts } from "@/components/RecentAlerts";
 import { AlertCard } from "@/components/AlertCard";
 import { Coverage, Tier } from "@/components/Bits";
 import { ShareBar } from "@/components/Charts";
@@ -8,7 +10,7 @@ import { fmtUsd, fmtPct, fmtUtc } from "@/lib/format";
 export const revalidate = 300;
 
 export default async function Home() {
-  const v = await getLatest();
+  const [v, recent] = await Promise.all([getLatest(), getRecentDivergences(24)]);
   if (!v) return <div className="notice">The snapshot log is not reachable right now. The collector writes to the public data branch every hour; try again shortly.</div>;
   const s = v.quality.summary;
   const famShift = v.migration.family.filter((f) => f.resNow + f.resPrev > 50_000).slice(0, 4);
@@ -34,6 +36,12 @@ export default async function Home() {
         <div className="card small">No pool currently meets the divergence rule (1h volume ≥1.5x its value ~1h earlier while liquidity fell ≥15%, liquidity ≥$20K at baseline). {v.coverage.poolsWithBaseline === 0 ? "The first comparison becomes possible once a second hourly snapshot exists." : "That is a real result for this hour, not missing data."}</div>
       )}
       <p className="small"><Link href="/alerts">All alerts with full evidence →</Link></p>
+      {recent && recent.rows.length ? (
+        <>
+          <h3 style={{ marginTop: 14 }}>Recent alerts from earlier snapshots</h3>
+          <RecentAlerts r={recent} limit={6} />
+        </>
+      ) : null}
 
       <div className="grid g2">
         <div className="card">
