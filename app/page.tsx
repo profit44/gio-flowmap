@@ -39,7 +39,7 @@ export default async function Home() {
       {recent && recent.rows.length ? (
         <>
           <h3 style={{ marginTop: 14 }}>Recent alerts from earlier snapshots</h3>
-          <RecentAlerts r={recent} limit={6} />
+          <RecentAlerts r={recent} limit={6} excludeReportId={v.reportId} />
         </>
       ) : null}
 

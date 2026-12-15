@@ -25,7 +25,7 @@ export default async function Alerts() {
 
       <h2>Recent alerts from earlier snapshots</h2>
       <p className="small muted">Over the last {last24.length} snapshots, {withAlerts} snapshot(s) produced at least one alert ({total} alert(s) in total, counted when each snapshot was collected).</p>
-      <RecentAlerts r={recent} />
+      <RecentAlerts r={recent} excludeReportId={v.reportId} />
     </>
   );
 }

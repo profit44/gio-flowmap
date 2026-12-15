@@ -6,13 +6,14 @@ import { Sev } from "./Bits";
 const x = (v: number | null) => (v == null ? "n/a" : Number.isFinite(v) ? v.toFixed(1) + "x" : "new");
 
 /** Table of past alerts taken from the published hourly reports. */
-export function RecentAlerts({ r, limit }: { r: RecentDivergenceResult | null; limit?: number }) {
+export function RecentAlerts({ r, limit, excludeReportId }: { r: RecentDivergenceResult | null; limit?: number; excludeReportId?: string }) {
   if (!r) return <div className="card small muted">The published report log could not be read right now, so earlier alerts cannot be listed.</div>;
-  const rows = limit ? r.rows.slice(0, limit) : r.rows;
+  const all = excludeReportId ? r.rows.filter((a) => a.reportId !== excludeReportId) : r.rows;
+  const rows = limit ? all.slice(0, limit) : all;
   return (
     <>
       <p className="small muted">
-        {r.rows.length} alert(s) published in the last {r.reportsChecked} hourly report(s)
+        {all.length} alert(s) published in the last {r.reportsChecked} hourly report(s){excludeReportId ? " (the current snapshot is shown above and not repeated here)" : ""}
         {r.firstReportT && r.lastReportT ? <> ({fmtUtc(r.firstReportT)} to {fmtUtc(r.lastReportT)})</> : null}. Each report lists up to 5 alerts from its snapshot (the highest scores), with the exact measurements, and its hash is anchored on Solana devnet.
       </p>
       {rows.length ? (
@@ -32,7 +33,7 @@ export function RecentAlerts({ r, limit }: { r: RecentDivergenceResult | null; l
           ))}</tbody>
         </table></div>
       ) : <div className="card small">No alert was published in these reports.</div>}
-      {limit && r.rows.length > limit ? <p className="small"><Link href="/alerts">All {r.rows.length} recent alerts →</Link></p> : null}
+      {limit && all.length > limit ? <p className="small"><Link href="/alerts">All {all.length} recent alerts →</Link></p> : null}
     </>
   );
 }
